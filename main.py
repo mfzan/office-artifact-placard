@@ -17,6 +17,10 @@ ENTRY = (
 
 
 def main() -> None:
+    # The sealed gate accepts only a single line of 1-180 characters:
+    # refuse to write anything that would fail it.
+    if not 1 <= len(ENTRY) <= 180 or "\n" in ENTRY:
+        raise ValueError(f"entry is {len(ENTRY)} chars; must be 1-180, one line")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
